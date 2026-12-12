@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horizon Homes · Book a site visit</title>
+<!-- Demo landing page for LeadPulse. "Horizon Homes" is a made-up brand: change the text, colours and fields for your business. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14161a;--deep:#0b5d63;--accent:#f18f01;--bg:#ffffff;--soft:#eef5f5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--deep);color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-weight:800;font-size:20px}
+nav span{font-weight:400;font-size:15px;opacity:.85}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;padding:40px 0 70px;align-items:start}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:10px 0 18px}
+.hero p{font-size:18px;opacity:.9;max-width:34em}
+ul.points{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+ul.points li{padding-left:30px;position:relative}
+ul.points li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;background:var(--accent)}
+form{background:#fff;color:var(--ink);border-radius:16px;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+form h2{margin:0 0 4px;font-size:24px}
+form .sub{margin:0 0 18px;color:#555;font-size:15px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #cfd8dc;border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(11,93,99,.25);border-color:var(--deep)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{margin-top:18px;width:100%;min-height:50px;border:0;border-radius:10px;background:var(--accent);color:#14161a;font:800 17px "Schibsted Grotesk",sans-serif;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px}
+.msg{margin-top:14px;font-size:15px}
+.ok{background:var(--soft);border-radius:12px;padding:26px;text-align:center}
+.ok h2{color:var(--deep)}
+.consent{font-size:13px;color:#666;margin-top:12px}
+section.strip{background:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:36px 0}
+.stats b{display:block;font-size:34px;color:var(--deep)}
+footer{padding:24px 0;font-size:14px;color:#666}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.row{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>Horizon Homes <span>Demo landing page</span></nav>
+    <div class="hero">
+      <div>
+        <h1>2 & 3 BHK homes, ready to move in by 2027</h1>
+        <p>Tell us what you are looking for and our advisor will call you within 2 working hours with prices, floor plans and a site-visit slot.</p>
+        <ul class="points">
+          <li>Free site visit with pick-up</li>
+          <li>Home-loan help from partner banks</li>
+          <li>No brokerage when you book directly</li>
+        </ul>
+      </div>
+
+      <form id="f" novalidate>
+        <div id="fields">
+          <h2>Book a free site visit</h2>
+          <p class="sub">Takes 30 seconds.</p>
+          <label for="name">Full name</label>
+          <input id="name" name="name" autocomplete="name" required>
+          <div class="row">
+            <div><label for="phone">Mobile number</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="+91"></div>
+            <div><label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email"></div>
+          </div>
+          <div class="row">
+            <div><label for="city">City</label>
+              <input id="city" name="city" autocomplete="address-level2"></div>
+            <div><label for="interest">Looking for</label>
+              <select id="interest" name="interest">
+                <option>2 BHK</option><option>3 BHK</option><option>Villa</option><option>Just exploring</option>
+              </select></div>
+          </div>
+          <input class="hp" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button id="btn" type="submit">Get a call back</button>
+          <p class="consent">By submitting, you agree to be contacted by phone, email or WhatsApp about this enquiry.</p>
+          <p class="msg" id="msg" role="status"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</header>
+
+<section class="strip">
+  <div class="wrap stats">
+    <div><b>1,200+</b>families moved in</div>
+    <div><b>4</b>projects across the city</div>
+    <div><b>2 hrs</b>average call-back time</div>
+  </div>
+</section>
+<footer><div class="wrap">Sample content for a demo. Leads from this form go to LeadPulse.</div></footer>
+
+<script>
+{
+  const f = document.getElementById('f'), msg = document.getElementById('msg'), btn = document.getElementById('btn');
+  const q = new URLSearchParams(location.search);
+  // where the visitor came from: UTM tags on the ad link, else the referring site
+  const ref = document.referrer ? new URL(document.referrer).hostname.replace('www.', '') : '';
+  const guess = /google/.test(ref) ? 'google' : /facebook|fb\./.test(ref) ? 'facebook' :
+                /instagram/.test(ref) ? 'instagram' : 'website';
+  const utm = {
+    utm_source: q.get('utm_source') || guess,
+    utm_campaign: q.get('utm_campaign') || (q.get('utm_source') ? '' : 'Organic'),
+    utm_medium: q.get('utm_medium') || '',
+    utm_content: q.get('utm_content') || ''
+  };
+
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(f));
+    if (!data.name.trim()) { msg.textContent = 'Please enter your name.'; return; }
+    if (!data.phone.trim() && !data.email.trim()) { msg.textContent = 'Please enter a mobile number or email.'; return; }
+    btn.disabled = true; msg.textContent = 'Sending…';
+    try {
+      const r = await fetch('/api/leads', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({...data, ...utm, message: 'Looking for: ' + data.interest, form_name: 'Site visit form'})
+      });
+      const j = await r.json();
+      if (!r.ok || !j.ok) throw new Error(j.error || 'Something went wrong');
+      const box = document.getElementById('fields');
+      box.className = 'ok';
+      box.innerHTML = '<h2>Thank you!</h2><p>Our advisor will call you shortly.</p>';
+    } catch (err) {
+      msg.textContent = 'Could not send: ' + err.message + '. Please try again.';
+      btn.disabled = false;
+    }
+  });
+}
+</script>
+</body>
+</html>
