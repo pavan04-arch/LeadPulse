@@ -35,11 +35,16 @@ ss = st.session_state
 # ------------------------------------------------------------------ sidebar
 with st.sidebar:
     st.title("📈 LeadPulse")
-    st.caption("Lead & sales analytics for LeadSquared")
+    st.caption("Lead capture & sales analytics")
 
     MODES = ["My lead database (forms & Meta)", "My LeadSquared account", "Sample data (demo)"]
-    mode = st.radio("Data", MODES, index=1 if env("LSQ_ACCESS_KEY") else 0,
-                    help="Lead database: leads from your landing page and Meta/Instagram forms.")
+    demo = str(env("DEMO_MODE", "")).lower() in ("1", "true", "yes")
+    if demo:  # public demo link: sample data only, nothing to log in to
+        mode = MODES[2]
+        st.info("Demo version with sample data (made-up leads).")
+    else:
+        mode = st.radio("Data", MODES, index=1 if env("LSQ_ACCESS_KEY") else 0,
+                        help="Lead database: leads from your landing page and Meta/Instagram forms.")
     ss["mode"] = mode
 
     today = date.today()
@@ -48,7 +53,8 @@ with st.sidebar:
     d_from, d_to = rng[0], rng[-1]  # while picking, only the start date is set
 
     if mode == "My LeadSquared account":
-        host = st.text_input("API host", env("LSQ_HOST", "api-in21.leadsquared.com"),
+        host = st.text_input("API host", env("LSQ_HOST", ""),
+                             placeholder="api-xxxx.leadsquared.com",
                              help="Settings → API and Webhooks in LeadSquared shows your API host.")
         ak = st.text_input("Access key", env("LSQ_ACCESS_KEY"), type="password")
         sk = st.text_input("Secret key", env("LSQ_SECRET_KEY"), type="password")
@@ -103,11 +109,14 @@ with st.sidebar:
         ss["df_all"] = add_flags(raw, conv, fresh)
         ss["range"] = (d_from, d_to)
 
-    with st.expander("AI bot (optional)"):
-        ss["api_key"] = st.text_input("Claude API key", env("ANTHROPIC_API_KEY"), type="password",
-                                      help="With a key, the bot uses Claude to understand any question. "
-                                           "Without one, it uses the built-in parser.")
-        ss["model"] = st.text_input("Model", env("CLAUDE_MODEL", "claude-sonnet-5-5"))
+    if demo:  # the demo never asks visitors for keys
+        ss["api_key"], ss["model"] = env("ANTHROPIC_API_KEY"), env("CLAUDE_MODEL", "claude-sonnet-5-5")
+    else:
+        with st.expander("AI bot (optional)"):
+            ss["api_key"] = st.text_input("Claude API key", env("ANTHROPIC_API_KEY"), type="password",
+                                          help="With a key, the bot uses Claude to understand any question. "
+                                               "Without one, it uses the built-in parser.")
+            ss["model"] = st.text_input("Model", env("CLAUDE_MODEL", "claude-sonnet-5-5"))
 
 pages = [
     st.Page("views/dashboard.py", title="Dashboard", icon="📊", default=True),

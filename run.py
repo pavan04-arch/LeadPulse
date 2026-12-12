@@ -13,8 +13,9 @@ api_port = os.getenv("API_PORT", "8000")
 app_port = os.getenv("APP_PORT", "8501")
 
 procs = [
-    subprocess.Popen([sys.executable, "-m", "uvicorn", "api:app", "--host", "0.0.0.0", "--port", api_port], cwd=here),
-    subprocess.Popen([sys.executable, "-m", "streamlit", "run", "app.py", "--server.port", app_port], cwd=here),
+    subprocess.Popen([sys.executable, "-m", "uvicorn", "api:app", "--host", os.getenv("HOST", "127.0.0.1"), "--port", api_port], cwd=here),
+    subprocess.Popen([sys.executable, "-m", "streamlit", "run", "app.py", "--server.port", app_port,
+                      "--server.address", os.getenv("APP_ADDRESS", "localhost")], cwd=here),
 ]
 print(f"\nLanding page + API: http://localhost:{api_port}\nDashboard:          http://localhost:{app_port}\n"
       "Press Ctrl+C to stop.\n")

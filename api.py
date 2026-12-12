@@ -22,7 +22,7 @@ from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 
 import db
 
-META_VERIFY_TOKEN = os.getenv("META_VERIFY_TOKEN", "leadpulse-verify")
+META_VERIFY_TOKEN = os.getenv("META_VERIFY_TOKEN", "")  # Meta verification is refused until you set one
 META_APP_SECRET = os.getenv("META_APP_SECRET", "")
 META_PAGE_TOKEN = os.getenv("META_PAGE_TOKEN", "")
 META_GRAPH_VERSION = os.getenv("META_GRAPH_VERSION", "v25.0")
@@ -68,7 +68,7 @@ async def new_lead(request: Request):
 @app.get("/api/meta-webhook")
 def meta_verify(request: Request):
     q = request.query_params
-    if q.get("hub.mode") == "subscribe" and q.get("hub.verify_token") == META_VERIFY_TOKEN:
+    if META_VERIFY_TOKEN and q.get("hub.mode") == "subscribe" and q.get("hub.verify_token") == META_VERIFY_TOKEN:
         return PlainTextResponse(q.get("hub.challenge", ""))
     raise HTTPException(403, "Verification failed")
 
