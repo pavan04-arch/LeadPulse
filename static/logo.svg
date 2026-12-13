@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="40" viewBox="0 0 200 40">
+  <rect x="0" y="2" width="36" height="36" rx="9" fill="#6366F1"/>
+  <polyline points="6,22 13,22 17,12 22,30 26,18 30,22" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="46" y="28" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif" font-size="21" font-weight="800" fill="#F8FAFC">Lead<tspan fill="#A5B4FC">Pulse</tspan></text>
+</svg>
