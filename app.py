@@ -61,7 +61,6 @@ with st.sidebar:
     demo = str(env("DEMO_MODE", "")).lower() in ("1", "true", "yes")
     if demo:  # public demo link: sample data only, nothing to log in to
         mode = MODES[2]
-        st.info("Demo version with sample data (made-up leads).")
     else:
         mode = st.radio("Data", MODES, index=1 if env("LSQ_ACCESS_KEY") else 0,
                         help="Lead database: leads from your landing page and Meta/Instagram forms.")
