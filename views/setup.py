@@ -73,13 +73,13 @@ with t4:
 # ------------------------------------------------------------------ test + sample
 st.subheader("3. Test it")
 a, b, c = st.columns(3)
-if a.button("Send a test lead", use_container_width=True):
+if a.button("Send a test lead", width="stretch"):
     import random
     n = random.randint(1000, 9999)
     lid, status = db.capture_lead({"name": f"Test Lead {n}", "phone": f"+91900000{n}",
                                    "utm_source": "website", "utm_campaign": "Test"})
     st.success(f"Test lead {status}. Open **Leads** to see it.")
-if b.button("Load 600 sample leads", use_container_width=True):
+if b.button("Load 600 sample leads", width="stretch"):
     st.success(f"Loaded {db.load_sample()} sample leads (made-up data for demos).")
-if c.button("Remove sample leads", use_container_width=True):
+if c.button("Remove sample leads", width="stretch"):
     st.success(f"Removed {db.clear_sample()} sample leads.")

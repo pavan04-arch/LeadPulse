@@ -36,7 +36,7 @@ ss.setdefault("chat", [])
 cols = st.columns(4)
 picked = None
 for i, ex in enumerate(EXAMPLES):
-    if cols[i % 4].button(ex, key=f"ex{i}", use_container_width=True):
+    if cols[i % 4].button(ex, key=f"ex{i}", width="stretch"):
         picked = ex
 
 
@@ -44,11 +44,11 @@ def show(msg, idx):
     res = msg["result"]
     st.markdown(res["text"])
     if res.get("fig") is not None:
-        st.plotly_chart(res["fig"], use_container_width=True, key=f"fig{idx}")
+        st.plotly_chart(res["fig"], width="stretch", key=f"fig{idx}")
     if res.get("table") is not None:
         t = res["table"]
         with st.expander("Report table", expanded=res.get("fig") is None or msg["spec"]["metric"] == "all"):
-            st.dataframe(t, hide_index=True, use_container_width=True)
+            st.dataframe(t, hide_index=True, width="stretch")
             st.download_button("Download CSV", t.to_csv(index=False).encode(), f"report_{idx}.csv",
                                "text/csv", key=f"dl{idx}")
     spec = msg["spec"]

@@ -29,7 +29,7 @@ prev = df_all[(day >= d_from - timedelta(days=span)) & (day < d_from)]
 
 
 def style(fig, h=340):
-    fig.update_layout(height=h, margin=dict(l=10, r=20, t=40, b=10), title_font_size=15,
+    fig.update_layout(height=h, margin=dict(l=10, r=60, t=40, b=10), title_font_size=15,
                       plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
                       legend=dict(orientation="h", y=-0.2))
     return fig
@@ -71,15 +71,15 @@ with l:
     t = pd.DataFrame({"Day": daily.index, "Leads": daily.values})
     t["7-day average"] = t["Leads"].rolling(7, min_periods=1).mean().round(1)
     fig = go.Figure()
-    fig.add_bar(x=t["Day"], y=t["Leads"], name="Leads per day", marker_color="#9DB4D3")
+    fig.add_bar(x=t["Day"], y=t["Leads"], name="Leads per day", marker_color="#C7D2FE")
     fig.add_scatter(x=t["Day"], y=t["7-day average"], name="7-day average", line=dict(color=PALETTE[0], width=3))
-    st.plotly_chart(style(fig.update_layout(title="New leads coming in")), use_container_width=True)
+    st.plotly_chart(style(fig.update_layout(title="New leads coming in")), width="stretch")
 with r:
     by_src = summarize(df, "source").sort_values("leads")
     fig = px.bar(by_src, x="leads", y="source", orientation="h", text="leads", title="Leads by source",
                  color_discrete_sequence=[PALETTE[1]], labels={"leads": "Leads", "source": ""})
     fig.update_traces(textposition="outside", cliponaxis=False)
-    st.plotly_chart(style(fig), use_container_width=True)
+    st.plotly_chart(style(fig), width="stretch")
 
 # ------------------------------------------------------------------ campaigns
 st.subheader("Which campaigns bring revenue")
@@ -91,12 +91,12 @@ with l:
                  text=[fmt_money(v, cur) for v in top["revenue"]],
                  color_discrete_sequence=[PALETTE[2]], labels={"revenue": "Revenue", "campaign": ""})
     fig.update_traces(textposition="outside", cliponaxis=False)
-    st.plotly_chart(style(fig, 380), use_container_width=True)
+    st.plotly_chart(style(fig, 380), width="stretch")
 with r:
     st.markdown("**Campaign scorecard**")
     st.dataframe(
         camp[["campaign", "leads", "converted", "conversion_rate", "revenue"]],
-        hide_index=True, use_container_width=True, height=340,
+        hide_index=True, width="stretch", height=340,
         column_config={
             "campaign": "Campaign", "leads": "Leads", "converted": "Won",
             "conversion_rate": st.column_config.ProgressColumn("Conv. %", format="%.1f%%", min_value=0,
@@ -112,14 +112,14 @@ with l:
     u = users.sort_values("leads")
     fig = go.Figure()
     fig.add_bar(y=u["owner"], x=u["leads"] - u["converted"], name="Not converted", orientation="h",
-                marker_color="#C9D6E8")
+                marker_color="#E0E7FF")
     fig.add_bar(y=u["owner"], x=u["converted"], name="Converted", orientation="h", marker_color=PALETTE[0])
     fig.update_layout(barmode="stack", title="Leads handled and converted")
-    st.plotly_chart(style(fig, 40 * len(u) + 140), use_container_width=True)
+    st.plotly_chart(style(fig, 40 * len(u) + 140), width="stretch")
 with r:
     st.dataframe(
         users[["owner", "leads", "contacted", "contact_rate", "converted", "conversion_rate", "revenue"]],
-        hide_index=True, use_container_width=True,
+        hide_index=True, width="stretch",
         column_config={
             "owner": "Sales user", "leads": "Leads", "contacted": "Contacted",
             "contact_rate": st.column_config.NumberColumn("Contact %", format="%.1f%%"),
@@ -143,9 +143,9 @@ with r:
 # ------------------------------------------------------------------ funnel
 st.subheader("Lead stage funnel")
 stages = summarize(df, "stage").sort_values("leads", ascending=False)
-fig = px.funnel(stages, x="leads", y="stage", color_discrete_sequence=[PALETTE[1]],
+fig = px.funnel(stages, x="leads", y="stage", color_discrete_sequence=[PALETTE[0]],
                 labels={"leads": "Leads", "stage": ""})
-st.plotly_chart(style(fig, 60 * len(stages) + 60), use_container_width=True)
+st.plotly_chart(style(fig, 60 * len(stages) + 60), width="stretch")
 
 # ------------------------------------------------------------------ latest leads
 with st.expander(f"Latest leads ({len(df):,})"):
@@ -156,7 +156,7 @@ with st.expander(f"Latest leads ({len(df):,})"):
             lambda col: col.astype(str).str.contains(q, case=False)).any(axis=1)
         show = show[m]
     st.dataframe(show[["name", "owner", "source", "campaign", "stage", "city", "revenue", "created_on"]].head(500),
-                 hide_index=True, use_container_width=True,
+                 hide_index=True, width="stretch",
                  column_config={"name": "Lead", "owner": "Sales user", "source": "Source", "campaign": "Campaign",
                                 "stage": "Stage", "city": "City",
                                 "revenue": st.column_config.NumberColumn("Revenue", format=f"{cur}%,.0f"),

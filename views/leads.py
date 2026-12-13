@@ -56,7 +56,7 @@ st.caption("Change **Sales user**, **Stage** or **Revenue** in the table, then c
 cols = ["lead_id", "name", "owner", "stage", "revenue", "phone", "email", "source", "campaign", "city", "created_on"]
 view = df[cols].head(1000).reset_index(drop=True)
 edited = st.data_editor(
-    view, hide_index=True, use_container_width=True, height=480, key="lead_editor",
+    view, hide_index=True, width="stretch", height=480, key="lead_editor",
     disabled=["lead_id", "name", "phone", "email", "source", "campaign", "city", "created_on"],
     column_config={
         "lead_id": None,
@@ -81,7 +81,7 @@ for (_, a), (_, b) in zip(view.iterrows(), edited.iterrows()):
         changes.append(ch)
 
 l, r = st.columns([1, 3])
-if l.button(f"Save changes ({len(changes)})", type="primary", disabled=not changes, use_container_width=True):
+if l.button(f"Save changes ({len(changes)})", type="primary", disabled=not changes, width="stretch"):
     who = "manager" if viewer == "Manager (all leads)" else viewer
     n = db.update_leads(changes, by=who)
     st.toast(f"Saved {n} lead(s).")
@@ -100,7 +100,7 @@ with l.expander("Lead history"):
         h = db.lead_events(pick)
         if len(h):
             h["at"] = pd.to_datetime(h["at"]) + pd.Timedelta(hours=float(ss.get("tz", 5.5)))
-        st.dataframe(h, hide_index=True, use_container_width=True,
+        st.dataframe(h, hide_index=True, width="stretch",
                      column_config={"at": st.column_config.DatetimeColumn("When", format="DD MMM, HH:mm"),
                                     "by": "By", "kind": "What", "detail": "Detail"})
 with r.expander("Add a lead by hand (walk-in, phone call)"):
