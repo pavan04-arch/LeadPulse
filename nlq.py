@@ -20,7 +20,7 @@ import plotly.express as px
 
 from data import DIMENSIONS, METRICS, summarize
 
-PALETTE = ["#1F3864", "#2E86AB", "#F18F01", "#3BB273", "#C73E1D", "#7B5EA7", "#8C8C8C", "#E2B13C"]
+PALETTE = ["#4F46E5", "#14B8A6", "#F59E0B", "#EC4899", "#0EA5E9", "#8B5CF6", "#64748B", "#22C55E"]
 
 
 # ------------------------------------------------------------- rule-based parser

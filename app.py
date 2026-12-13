@@ -15,12 +15,33 @@ try:
 except ImportError:
     pass
 
-st.set_page_config(page_title="LeadPulse · CRM Analytics", page_icon="📈", layout="wide")
+HERE = os.path.dirname(os.path.abspath(__file__))
+st.set_page_config(page_title="LeadPulse · CRM Analytics", page_icon=os.path.join(HERE, "static", "icon.svg"),
+                   layout="wide")
+st.logo(os.path.join(HERE, "static", "logo.svg"), size="large", icon_image=os.path.join(HERE, "static", "icon.svg"))
 st.markdown("""<style>
-[data-testid="stMetric"]{background:var(--secondary-background-color);border-radius:10px;padding:14px 16px}
-[data-testid="stMetricValue"]{font-size:1.7rem}
-.block-container{padding-top:2rem}
+[data-testid="stMetric"]{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:16px 18px;
+  box-shadow:0 1px 2px rgba(15,23,42,.04),0 4px 14px rgba(15,23,42,.04)}
+[data-testid="stMetricLabel"] p{color:#64748B;font-weight:500;font-size:.85rem}
+[data-testid="stMetricValue"]{font-size:1.75rem;letter-spacing:-.02em}
+[data-testid="stPlotlyChart"],[data-testid="stDataFrame"]{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:6px}
+.block-container{padding-top:2.2rem;max-width:1320px}
+h1{letter-spacing:-.03em} h2,h3{letter-spacing:-.02em}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p{color:#94A3B8}
 </style>""", unsafe_allow_html=True)
+
+# one chart style for every page
+import plotly.graph_objects as go
+import plotly.io as pio
+pio.templates["leadpulse"] = go.layout.Template(layout=dict(
+    font=dict(family="Inter, sans-serif", color="#334155", size=12),
+    title=dict(font=dict(family="Plus Jakarta Sans, Inter, sans-serif", size=15, color="#0F172A")),
+    colorway=["#4F46E5", "#14B8A6", "#F59E0B", "#EC4899", "#0EA5E9", "#8B5CF6", "#64748B", "#22C55E"],
+    xaxis=dict(gridcolor="#EEF2F7", linecolor="#E2E8F0", zeroline=False),
+    yaxis=dict(gridcolor="#EEF2F7", linecolor="#E2E8F0", zeroline=False),
+    hoverlabel=dict(bgcolor="#0F172A", font=dict(color="#fff", family="Inter")),
+))
+pio.templates.default = "plotly_white+leadpulse"
 
 
 def env(name, default=""):
@@ -34,7 +55,6 @@ ss = st.session_state
 
 # ------------------------------------------------------------------ sidebar
 with st.sidebar:
-    st.title("📈 LeadPulse")
     st.caption("Lead capture & sales analytics")
 
     MODES = ["My lead database (forms & Meta)", "My LeadSquared account", "Sample data (demo)"]
@@ -63,7 +83,7 @@ with st.sidebar:
             st.caption("LeadSquared schema names for each field. Change them if your account uses custom fields.")
             fields = {k: st.text_input(k.replace("_", " ").capitalize(), v, key=f"f_{k}")
                       for k, v in DEFAULT_FIELDS.items()}
-        if st.button("Fetch leads", type="primary", use_container_width=True):
+        if st.button("Fetch leads", type="primary", width="stretch"):
             if not (host and ak and sk):
                 st.error("Enter the API host, access key and secret key.")
             else:
@@ -91,7 +111,7 @@ with st.sidebar:
         ss["raw"] = db.read_leads(tz)  # re-read on every interaction so new leads show up
         ss["raw_source"] = "Lead database · landing page, Meta & webhooks"
         ss["fetched_at"] = datetime.now()
-        st.button("Refresh", use_container_width=True)
+        st.button("Refresh", width="stretch")
     else:
         if ss.get("raw_source") != "sample":
             ss["raw"] = sample_data()
@@ -119,11 +139,11 @@ with st.sidebar:
             ss["model"] = st.text_input("Model", env("CLAUDE_MODEL", "claude-sonnet-5-5"))
 
 pages = [
-    st.Page("views/dashboard.py", title="Dashboard", icon="📊", default=True),
-    st.Page("views/ask.py", title="Ask the bot", icon="💬"),
+    st.Page("views/dashboard.py", title="Dashboard", icon=":material/space_dashboard:", default=True),
+    st.Page("views/ask.py", title="Ask the bot", icon=":material/forum:"),
 ]
 if mode == MODES[0]:
-    pages.append(st.Page("views/leads.py", title="Leads", icon="🗂️"))
-    pages.append(st.Page("views/setup.py", title="Team & lead sources", icon="⚙️"))
+    pages.append(st.Page("views/leads.py", title="Leads", icon=":material/contacts:"))
+    pages.append(st.Page("views/setup.py", title="Team & lead sources", icon=":material/tune:"))
 pg = st.navigation(pages)
 pg.run()
